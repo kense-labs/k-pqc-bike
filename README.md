@@ -1,6 +1,6 @@
 # k-pqc-bike
 
-K2016 · 准循环码密钥封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2016 · 准循环码密钥封装 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 BIKE 准循环码基 KEM：F_2[X]/(X^59-1) 循环二进制多项式伴随式计算与迭代比特翻转 (Bit-Flipping) 译码器，收敛至零残余伴随式。
 
@@ -11,7 +11,7 @@ BIKE 准循环码基 KEM：F_2[X]/(X^59-1) 循环二进制多项式伴随式计�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_bike;`：
 
 ```sh
-k add kense-labs/k-pqc-bike --version "^0.1.0"
+k add kense-labs/k-pqc-bike --version "^0.1.1"
 k lock
 k audit
 ```
