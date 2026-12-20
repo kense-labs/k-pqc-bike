@@ -19,5 +19,6 @@ fn main() {
     // 03. Unsupported BIKE level rejected
     let bad = pqc_bike::qc_decode(2, e0, e1, 3);
     assert(!bad.ok && bad.rc == 1);
+    assert(pqc_bike::bike_diagnostic(99) == "unknown bike error");
     print("E2E OK");
 }
