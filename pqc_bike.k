@@ -1,7 +1,7 @@
 namespace pqc_bike;
 
 import std;
-import .internal.core;
+import .internal.pqc_bike_core;
 
 struct BikeParams {
     level:    i64  = 0,
@@ -40,11 +40,11 @@ fn qc_decode(level: i64, orig_e0: u64, orig_e1: u64, max_iters: i64) -> BikeDeco
     if !prm.valid {
         return BikeDecodeResult { ok: false, rc: 1, .. };
     }
-    let h0 = core::bike_h0();
-    let h1 = core::bike_h1();
-    let mut_e0 = orig_e0 & core::MASK59;
-    let mut_e1 = orig_e1 & core::MASK59;
-    var syn = core::cyclic_mul59(mut_e0, h0) ^ core::cyclic_mul59(mut_e1, h1);
+    let h0 = pqc_bike_core::bike_h0();
+    let h1 = pqc_bike_core::bike_h1();
+    let mut_e0 = orig_e0 & pqc_bike_core::MASK59;
+    let mut_e1 = orig_e1 & pqc_bike_core::MASK59;
+    var syn = pqc_bike_core::cyclic_mul59(mut_e0, h0) ^ pqc_bike_core::cyclic_mul59(mut_e1, h1);
 
     var e0:    u64 = 0;
     var e1:    u64 = 0;
@@ -55,20 +55,20 @@ fn qc_decode(level: i64, orig_e0: u64, orig_e1: u64, max_iters: i64) -> BikeDeco
         var flip0: u64 = 0;
         var flip1: u64 = 0;
         for j in 0..59 {
-            if core::upc_at(syn, h0, j) >= threshold {
+            if pqc_bike_core::upc_at(syn, h0, j) >= threshold {
                 flip0 |= (1 as u64) << j;
             }
-            if core::upc_at(syn, h1, j) >= threshold {
+            if pqc_bike_core::upc_at(syn, h1, j) >= threshold {
                 flip1 |= (1 as u64) << j;
             }
         }
         e0 ^= flip0;
         e1 ^= flip1;
-        syn ^= core::cyclic_mul59(flip0, h0) ^ core::cyclic_mul59(flip1, h1);
+        syn ^= pqc_bike_core::cyclic_mul59(flip0, h0) ^ pqc_bike_core::cyclic_mul59(flip1, h1);
         iters += 1;
     }
 
-    let res_wt = core::popcount59(syn);
+    let res_wt = pqc_bike_core::popcount59(syn);
     if syn != 0 || e0 != mut_e0 || e1 != mut_e1 {
         return BikeDecodeResult { ok: false, rc: 2, iterations: iters, residual_weight: res_wt, recovered_e0: e0, recovered_e1: e1 };
     }

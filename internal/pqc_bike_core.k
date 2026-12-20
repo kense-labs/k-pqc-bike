@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_bike_core;
 
 import std;
 
